@@ -24,6 +24,7 @@ public final class DatabaseManager {
 
     private static DataSource createDataSource() {
         HikariConfig config = new HikariConfig();
+        config.setDriverClassName("org.postgresql.Driver");
         config.setJdbcUrl(AppConfig.getDbUrl());
         config.setUsername(AppConfig.getDbUser());
         config.setPassword(AppConfig.getDbPassword());
