@@ -1,41 +1,37 @@
 package com.lockin.util;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonPrimitive;
-import com.google.gson.JsonSerializer;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public final class JsonUtil {
 
-    private static final Gson GSON = new GsonBuilder()
-            .registerTypeAdapter(LocalDateTime.class,
-                    (JsonSerializer<LocalDateTime>) (src, type, context) ->
-                            new JsonPrimitive(src.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)))
-            .registerTypeAdapter(LocalDateTime.class,
-                    (JsonDeserializer<LocalDateTime>) (json, type, context) ->
-                            LocalDateTime.parse(json.getAsString(), DateTimeFormatter.ISO_LOCAL_DATE_TIME))
-            .serializeNulls()
-            .create();
+    private static final ObjectMapper MAPPER = JsonMapper.builder()
+            .addModule(new JavaTimeModule())
+            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+            .build();
 
     private JsonUtil() {
     }
 
-    public static Gson getGson() {
-        return GSON;
+    public static ObjectMapper getMapper() {
+        return MAPPER;
     }
 
     public static String toJson(Object value) {
-        return GSON.toJson(value);
+        try {
+            return MAPPER.writeValueAsString(value);
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            throw new IllegalStateException("Unable to serialize JSON", e);
+        }
     }
 
-    public static <T> T fromJson(String json, Class<T> type) {
-        return GSON.fromJson(json, type);
+    public static <T> T fromJson(String json, Class<T> type) throws IOException {
+        return MAPPER.readValue(json, type);
     }
 
     public static void writeJson(HttpServletResponse response, int status, Object body) throws IOException {

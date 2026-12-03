@@ -9,13 +9,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 public class UserDAOImpl implements UserDAO {
 
-    private static final String COLUMNS =
-            "id, username, email, password_hash, auth_token, token_expires_at, created_at";
+    private static final String COLUMNS = "id, username, email, password_hash, created_at, updated_at";
 
     @Override
     public User create(User user) throws SQLException {
@@ -50,28 +48,24 @@ public class UserDAOImpl implements UserDAO {
     }
 
     @Override
-    public Optional<User> findByToken(String token) throws SQLException {
-        return findOne("SELECT " + COLUMNS + " FROM app_user WHERE auth_token = ?", token);
-    }
-
-    @Override
-    public boolean updateToken(long userId, String token, LocalDateTime expiresAt) throws SQLException {
-        String sql = "UPDATE app_user SET auth_token = ?, token_expires_at = ? WHERE id = ?";
+    public boolean updateProfile(long userId, String username, String email) throws SQLException {
+        String sql = "UPDATE app_user SET username = ?, email = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?";
         try (Connection connection = DatabaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, token);
-            statement.setTimestamp(2, Timestamp.valueOf(expiresAt));
+            statement.setString(1, username);
+            statement.setString(2, email);
             statement.setLong(3, userId);
             return statement.executeUpdate() == 1;
         }
     }
 
     @Override
-    public boolean clearToken(long userId) throws SQLException {
-        String sql = "UPDATE app_user SET auth_token = NULL, token_expires_at = NULL WHERE id = ?";
+    public boolean updatePassword(long userId, String passwordHash) throws SQLException {
+        String sql = "UPDATE app_user SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?";
         try (Connection connection = DatabaseManager.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setLong(1, userId);
+            statement.setString(1, passwordHash);
+            statement.setLong(2, userId);
             return statement.executeUpdate() == 1;
         }
     }
@@ -92,11 +86,10 @@ public class UserDAOImpl implements UserDAO {
         user.setUsername(rs.getString("username"));
         user.setEmail(rs.getString("email"));
         user.setPasswordHash(rs.getString("password_hash"));
-        user.setAuthToken(rs.getString("auth_token"));
-        Timestamp expiresAt = rs.getTimestamp("token_expires_at");
-        user.setTokenExpiresAt(expiresAt == null ? null : expiresAt.toLocalDateTime());
         Timestamp createdAt = rs.getTimestamp("created_at");
         user.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+        Timestamp updatedAt = rs.getTimestamp("updated_at");
+        user.setUpdatedAt(updatedAt == null ? null : updatedAt.toLocalDateTime());
         return user;
     }
 }

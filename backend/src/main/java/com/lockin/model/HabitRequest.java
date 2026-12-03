@@ -1,32 +1,20 @@
 package com.lockin.model;
 
-public class HabitRequest {
+import com.lockin.model.enums.HabitStatus;
+import com.lockin.model.enums.HabitType;
+import com.lockin.model.enums.TargetFrequency;
 
-    private String name;
-    private String description;
-    private Boolean completed;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Boolean getCompleted() {
-        return completed;
-    }
-
-    public void setCompleted(Boolean completed) {
-        this.completed = completed;
-    }
+public record HabitRequest(
+        String name,
+        String description,
+        String category,
+        HabitType habitType,
+        BigDecimal targetValue,
+        String targetUnit,
+        TargetFrequency targetFrequency,
+        LocalDate startDate,
+        HabitStatus status) {
 }

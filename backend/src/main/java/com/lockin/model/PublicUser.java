@@ -8,6 +8,7 @@ public class PublicUser {
     private String username;
     private String email;
     private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     public PublicUser() {
     }
@@ -18,6 +19,7 @@ public class PublicUser {
         dto.username = user.getUsername();
         dto.email = user.getEmail();
         dto.createdAt = user.getCreatedAt();
+        dto.updatedAt = user.getUpdatedAt();
         return dto;
     }
 
@@ -51,5 +53,13 @@ public class PublicUser {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

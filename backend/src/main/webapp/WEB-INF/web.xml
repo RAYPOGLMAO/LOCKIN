@@ -36,11 +36,15 @@
     </filter-mapping>
     <filter-mapping>
         <filter-name>ApiAuthFilter</filter-name>
-        <url-pattern>/api/habits/*</url-pattern>
+        <url-pattern>/api/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
         <filter-name>WebAuthFilter</filter-name>
         <url-pattern>/dashboard</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>WebAuthFilter</filter-name>
+        <url-pattern>/app/*</url-pattern>
     </filter-mapping>
 
     <servlet>
@@ -48,9 +52,50 @@
         <servlet-class>com.lockin.api.AuthServlet</servlet-class>
     </servlet>
     <servlet>
+        <servlet-name>UserApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.UserApiServlet</servlet-class>
+    </servlet>
+    <servlet>
         <servlet-name>HabitApiServlet</servlet-name>
         <servlet-class>com.lockin.api.HabitApiServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>GoalApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.GoalApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProgramApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.ProgramApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>EnrollmentApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.EnrollmentApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>RestrictionApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.RestrictionApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>FocusApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.FocusApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UsageApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.UsageApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AnalyticsApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.AnalyticsApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>JournalApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.JournalApiServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>NotificationApiServlet</servlet-name>
+        <servlet-class>com.lockin.api.NotificationApiServlet</servlet-class>
+    </servlet>
+
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>com.lockin.controller.LoginServlet</servlet-class>
@@ -67,15 +112,60 @@
         <servlet-name>DashboardServlet</servlet-name>
         <servlet-class>com.lockin.controller.DashboardServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>AppServlet</servlet-name>
+        <servlet-class>com.lockin.controller.AppServlet</servlet-class>
+    </servlet>
 
     <servlet-mapping>
         <servlet-name>AuthServlet</servlet-name>
         <url-pattern>/api/auth/*</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
+        <servlet-name>UserApiServlet</servlet-name>
+        <url-pattern>/api/users/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
         <servlet-name>HabitApiServlet</servlet-name>
         <url-pattern>/api/habits/*</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>GoalApiServlet</servlet-name>
+        <url-pattern>/api/goals/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProgramApiServlet</servlet-name>
+        <url-pattern>/api/programs/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>EnrollmentApiServlet</servlet-name>
+        <url-pattern>/api/enrollments/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>RestrictionApiServlet</servlet-name>
+        <url-pattern>/api/restrictions/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>FocusApiServlet</servlet-name>
+        <url-pattern>/api/focus/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UsageApiServlet</servlet-name>
+        <url-pattern>/api/usage/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AnalyticsApiServlet</servlet-name>
+        <url-pattern>/api/analytics/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>JournalApiServlet</servlet-name>
+        <url-pattern>/api/journal/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>NotificationApiServlet</servlet-name>
+        <url-pattern>/api/notifications/*</url-pattern>
+    </servlet-mapping>
+
     <servlet-mapping>
         <servlet-name>LoginServlet</servlet-name>
         <url-pattern>/login</url-pattern>
@@ -91,6 +181,11 @@
     <servlet-mapping>
         <servlet-name>DashboardServlet</servlet-name>
         <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AppServlet</servlet-name>
+        <url-pattern>/app</url-pattern>
+        <url-pattern>/app/*</url-pattern>
     </servlet-mapping>
 
 </web-app>

@@ -8,9 +8,8 @@ public class User {
     private String username;
     private String email;
     private String passwordHash;
-    private String authToken;
-    private LocalDateTime tokenExpiresAt;
     private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     public User() {
     }
@@ -53,27 +52,19 @@ public class User {
         this.passwordHash = passwordHash;
     }
 
-    public String getAuthToken() {
-        return authToken;
-    }
-
-    public void setAuthToken(String authToken) {
-        this.authToken = authToken;
-    }
-
-    public LocalDateTime getTokenExpiresAt() {
-        return tokenExpiresAt;
-    }
-
-    public void setTokenExpiresAt(LocalDateTime tokenExpiresAt) {
-        this.tokenExpiresAt = tokenExpiresAt;
-    }
-
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

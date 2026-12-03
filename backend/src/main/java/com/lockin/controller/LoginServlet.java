@@ -19,7 +19,7 @@ public class LoginServlet extends HttpServlet {
             throws IOException, jakarta.servlet.ServletException {
         HttpSession session = request.getSession(false);
         if (session != null && session.getAttribute(Constants.SESSION_USER) != null) {
-            response.sendRedirect(request.getContextPath() + "/dashboard");
+            response.sendRedirect(request.getContextPath() + "/app/dashboard");
             return;
         }
         request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
@@ -32,10 +32,10 @@ public class LoginServlet extends HttpServlet {
         String password = request.getParameter("password");
 
         try {
-            User user = userService.login(username, password);
+            User user = userService.authenticate(username, password);
             HttpSession session = request.getSession();
             session.setAttribute(Constants.SESSION_USER, user);
-            response.sendRedirect(request.getContextPath() + "/dashboard");
+            response.sendRedirect(request.getContextPath() + "/app/dashboard");
         } catch (RuntimeException e) {
             request.setAttribute("error", e.getMessage());
             request.setAttribute("username", username);

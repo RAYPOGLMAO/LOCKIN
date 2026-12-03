@@ -3,7 +3,6 @@ package com.lockin.dao;
 import com.lockin.model.User;
 
 import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 public interface UserDAO {
@@ -16,9 +15,7 @@ public interface UserDAO {
 
     Optional<User> findByEmail(String email) throws SQLException;
 
-    Optional<User> findByToken(String token) throws SQLException;
+    boolean updateProfile(long userId, String username, String email) throws SQLException;
 
-    boolean updateToken(long userId, String token, LocalDateTime expiresAt) throws SQLException;
-
-    boolean clearToken(long userId) throws SQLException;
+    boolean updatePassword(long userId, String passwordHash) throws SQLException;
 }
